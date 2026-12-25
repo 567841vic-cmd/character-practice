@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>田字格生字練習</title>
+<meta name="description" content="國小國語生字練習：筆順動畫、寫字判斷、小測驗、錯字複習，練習卷可存成 A4 PDF。">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Iansui&display=swap">
+<style>
+:root{color-scheme:light dark;--y:light-dark(#ffc62b,#3b2e12);--y2:light-dark(#ffdc7a,#54421b);--yt:light-dark(#2b1f14,#ffe3a0);--bg:light-dark(#ffffff,#1c1713);--soft:light-dark(#fff4d3,#2b231a);--ink:light-dark(#2b1f14,#f6ecdd);--mut:light-dark(#6d5d4d,#bba994);--mid:light-dark(#ffc62b,#d9a21f);--red:light-dark(#d5341c,#ff7a5e);--line:light-dark(#eadfc8,#443829);--paper:light-dark(#fffefa,#262019);--btn:light-dark(#2b1f14,#ffc62b);--btnt:light-dark(#ffffff,#2b1f14);--ok:light-dark(#17724a,#6fd3a0);--okb:light-dark(#dcf3e6,#1d3a2b);--nob:light-dark(#fde3dd,#4a211a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.55 "Chiron GoRound TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+h1,h2,h3,p{margin:0}h2{font-size:22px;font-weight:900;line-height:1.2}h3{font-size:17px;font-weight:700}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.k{font-family:Iansui,"BiauKai","DFKai-SB","Kaiti TC",serif;font-weight:400}
+.in{width:min(1160px,100%);margin:auto;padding-inline:16px}
+.b{min-height:46px;padding:8px 18px;border-radius:23px;background:var(--btn);color:var(--btnt);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.b.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.b:disabled{opacity:.35;cursor:default}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{min-height:44px;padding:6px 14px;border-radius:12px;background:var(--soft);font-weight:700}.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnt)}
+.mut{color:var(--mut)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--y);color:var(--yt)}
+.top{display:flex;align-items:center;gap:10px;padding-block:12px 8px}
+.mark{width:40px;height:40px;flex:none}
+h1{font-size:21px;font-weight:900;line-height:1.1;white-space:nowrap}
+.sp{flex:1}
+.hb{min-height:44px;min-width:44px;border-radius:22px;background:var(--y2);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding-inline:11px;font-weight:700;max-width:128px}
+.hb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#range{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--bg);color:var(--ink);border-radius:14px;padding:9px 14px;min-height:52px;font-weight:700}
+#range b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:900;font-size:17px}#range i{font-style:normal;background:var(--soft);border-radius:8px;padding:2px 9px;white-space:nowrap}
+.hd{padding-bottom:12px}main{min-height:calc(100vh - 250px)}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{min-height:62px;font-size:13px;font-weight:700;color:var(--mut);display:grid;place-items:center;align-content:center;gap:3px;position:relative}
+nav button[aria-selected=true]{color:var(--ink)}nav button[aria-selected=true]::before{content:"";position:absolute;top:0;width:44px;height:5px;border-radius:0 0 5px 5px;background:var(--red)}
+nav em{position:absolute;top:6px;left:calc(50% + 8px);background:var(--red);color:var(--bg);font-style:normal;font-size:13px;line-height:18px;min-width:18px;border-radius:9px;padding-inline:4px}
+@media(min-width:860px){.hd{display:grid;grid-template-columns:auto 1fr auto;column-gap:24px;align-items:center;padding-block:14px}.top{padding:0;display:contents}.lg{order:0}#range{order:1}.tl{order:2}.sp{display:none}nav{position:static;border:0;background:var(--y);color:var(--yt);display:flex;gap:4px;padding:0 max(16px,calc(50vw - 564px))}nav button{display:flex;min-height:50px;font-size:16px;padding-inline:18px;border-radius:14px 14px 0 0;color:var(--yt)}nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}nav button[aria-selected=true]::before{display:none}nav em{position:static}h1{font-size:25px}}
+</style>
+<header><div class="in hd">
+  <div class="top"><div class="row lg" style="flex-wrap:nowrap"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="5" fill="var(--paper)" stroke="var(--red)" stroke-width="3"/><path d="M20 4v32M4 20h32" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="3 2.6"/><path d="M11 29l2-7L28 7l5 5-15 15z" fill="var(--y)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="M11 29l2-7 5 5z" fill="var(--ink)"/></svg><h1>田字格</h1></div><span class="sp"></span>
+  <div class="row tl" style="flex-wrap:nowrap;gap:8px"><button class="hb" id="findB" aria-label="查字"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button class="hb" id="kidB" aria-label="切換小朋友"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4.2 4-6 7.500-6s6.500 1.800 7.500 6"/></svg><span id="kidN">小朋友</span></button></div></div>
+  <button id="range" aria-haspopup="dialog"><i id="rgA">翰林 二上</i><b id="rgB">第一課 我的心情</b><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+</div></header>
+<nav role="tablist" id="nav"></nav>
+
+<style>
+#learn .field{background:var(--y);color:var(--yt)}
+.strip{display:flex;gap:6px;overflow-x:auto;padding-block:0 10px;scrollbar-width:none;scroll-padding-inline:120px}
+.strip button{flex:none;width:46px;height:46px;border-radius:12px;background:var(--y2);font-size:28px;line-height:46px;position:relative}
+.strip button[aria-current=true]{background:var(--btn);color:var(--btnt)}
+.strip button.rd{box-shadow:inset 0 0 0 2px var(--yt)}
+.strip button u{position:absolute;right:3px;bottom:3px;width:9px;height:9px;border-radius:50%;background:var(--ok);border:2px solid var(--y2)}
+.sheet{background:var(--paper);color:var(--ink);border-radius:18px;padding:14px;display:flex;justify-content:center;align-items:center;gap:12px;max-width:440px;margin:auto}
+.tian{width:min(62vw,300px);aspect-ratio:1;display:block;flex:none;touch-action:manipulation}
+.tian .g{fill:none;stroke:var(--red)}
+.big{display:grid;justify-items:start;gap:14px}
+.flip{display:flex;justify-content:space-between;align-items:center;padding-block:10px 16px;max-width:440px;margin:auto}
+.flip .b{padding-inline:14px}
+.zy{display:inline-flex;align-items:center;font-family:Iansui,"BiauKai","DFKai-SB",serif;line-height:1.04;font-weight:400}
+.zy>span{display:grid;justify-items:center;position:relative}
+.zy i{font-style:normal;margin-left:-.12em;width:.6em;align-self:end;margin-bottom:.3em}
+.zy .d{height:.36em;line-height:.36em}
+.w{display:inline-flex;align-items:center;gap:1px;font-size:30px;line-height:1.15}
+.w .zy{font-size:.4em;margin-right:.1em}
+.w .hit{color:var(--red)}
+.cols{padding-block:20px 28px;display:grid;gap:22px}
+.meta{display:flex;gap:26px;flex-wrap:wrap}.meta div{display:grid}.meta span{font-size:14px;color:var(--mut)}.meta b{font-size:26px;line-height:1.2;font-weight:900}.meta b.k{font-weight:400;font-size:30px}
+.words{display:flex;flex-wrap:wrap;gap:8px}.words button{padding:6px 12px;border-radius:12px;background:var(--soft);min-height:52px}
+dl.def{margin:0;display:grid;gap:8px}dl.def dt{font-weight:700;color:var(--red)}dl.def dd{margin:0;padding-left:1.500em;position:relative;max-width:36em}dl.def dd::before{content:attr(data-n);position:absolute;left:0;font-weight:700;color:var(--mut)}
+section.sec{display:grid;gap:10px}
+@media(min-width:860px){.strip{padding-top:14px}#learn{display:grid;grid-template-columns:minmax(400px,44%) 1fr;min-height:calc(100vh - 130px)}#learn .field{padding-left:max(0px,calc(50vw - 580px));padding-bottom:20px}#learn .cols{width:auto;margin:0;padding:28px 32px;align-content:start;max-width:640px}.strip{flex-wrap:wrap;overflow:visible;justify-content:center}.tian{width:min(26vw,330px)}}
+</style>
+<main id="main">
+<section id="learn" class="pane" role="tabpanel">
+  <div class="field"><div class="in">
+    <div class="strip" id="lStrip"></div>
+    <div class="sheet"><svg class="tian" id="lG" viewBox="-60 -60 2168 2168" role="img" aria-label="筆順動畫，點一下重播"></svg><div class="big"><span class="zy" id="lZ" style="font-size:38px"></span></div></div>
+    <div class="flip"><button class="b" id="lPrev">上一字</button><b id="lPos"></b><button class="b" id="lNext">下一字</button></div>
+  </div></div>
+  <div class="cols in">
+    <div class="row"><button class="b" id="lPlay"><svg class="ic" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>看筆順</button><button class="b o" id="lSay"><svg class="ic" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg>聽</button><button class="b o" id="lWrite"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1.200-5L16 4.200 19.800 8 9 18.800z"/></svg>我來寫</button></div>
+    <div class="meta" id="lMeta"></div>
+    <div id="lInfo" style="display:grid;gap:22px"></div>
+  </div>
+</section>
+
+<style>
+#write .field{background:var(--y);color:var(--yt);padding-bottom:18px}
+#write .tian{width:min(100%,50vh,460px);touch-action:none;margin:auto;background:var(--paper);border-radius:18px;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.wt{display:flex;align-items:center;gap:12px;padding-bottom:10px;max-width:460px;margin:auto}.wt .k{font-size:44px;line-height:1}.wt .zy{font-size:17px}.wt b{margin-left:auto;font-size:18px;white-space:nowrap}
+#wMsg{min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:17px;padding:6px 10px}
+.wb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.stars{display:inline-flex;gap:4px;vertical-align:-5px}.stars svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2}.stars .f{fill:var(--red);stroke:var(--red)}
+.opts{padding-block:16px 26px;display:grid;gap:14px;justify-items:center}
+label.ck{display:inline-flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}label.ck input{width:22px;height:22px;accent-color:var(--red)}
+@media(min-width:860px){#write .strip{padding-block:18px 14px}}
+</style>
+<section id="write" class="pane" role="tabpanel" hidden>
+  <div class="field"><div class="in">
+    <div class="strip" id="wStrip"></div>
+    <div class="wt"><span class="k" id="wC"></span><span class="zy" id="wZ"></span><b id="wN"></b></div>
+    <svg class="tian" id="wG" viewBox="-60 -60 2168 2168" role="img" aria-label="寫字格"></svg>
+    <div id="wMsg" role="status"></div>
+    <div class="wb"><button class="b" id="wPrev">上一字</button><button class="b" id="wShow">示範</button><button class="b" id="wAgain">重寫</button><button class="b" id="wNext">下一字</button></div>
+  </div></div>
+  <div class="in opts">
+    <div class="seg" id="wMode" role="group" aria-label="寫字模式"></div>
+    <p class="mut" id="wTip"></p>
+    <div class="row" style="justify-content:center"><label class="ck"><input type="checkbox" id="oSnd">音效</label><button class="b o" id="wAll">整課連續播放</button></div>
+  </div>
+</section>
+
+<style>
+#quiz{padding-block:18px 30px}
+#qKinds{padding-bottom:16px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}#qKinds button{flex:none}
+.qb{background:var(--soft);border-radius:22px;padding:16px;max-width:680px;margin:auto;display:grid;gap:14px}
+.pg{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.pg i{display:block;height:100%;background:var(--red)}
+.qs{display:grid;justify-items:center;gap:8px;min-height:150px;align-content:center;text-align:center}
+.qs .big1{font-size:92px;line-height:1.1}.qs .w{font-size:52px}.qs .blank{display:inline-grid;place-items:center;width:1.1em;height:1.1em;border:3px dashed var(--red);border-radius:.14em;color:var(--red)}
+.as{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.as button{min-height:86px;border-radius:16px;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line);font-size:38px;display:grid;place-items:center;line-height:1.1;padding:8px}
+.as button .zy{font-size:23px}.as button.r{background:var(--okb);box-shadow:inset 0 0 0 3px var(--ok)}.as button.x{background:var(--nob);box-shadow:inset 0 0 0 3px var(--red)}
+.as button.n{font-weight:900;font-size:32px}
+#qF{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700}
+.res{font-size:58px;font-weight:900;line-height:1}
+</style>
+<section id="quiz" class="pane in" role="tabpanel" hidden>
+  <div class="seg" id="qKinds" role="group" aria-label="題型"></div>
+  <div class="qb" id="qBox"></div>
+</section>
+
+<style>
+#sheets{padding-block:18px 34px;display:grid;gap:20px}
+.kinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.kinds button{min-height:62px;text-align:left;padding:9px 14px;border-radius:14px;background:var(--soft);font-weight:700;line-height:1.25}.kinds small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+.kinds button[aria-pressed=true]{background:var(--btn);color:var(--btnt)}.kinds button[aria-pressed=true] small{color:inherit}
+.po{display:grid;gap:14px}.po textarea{width:100%;min-height:112px;border:2px solid var(--line);border-radius:14px;background:var(--paper);padding:11px 13px;resize:vertical}
+.fl{display:grid;gap:6px}
+.chw{display:flex;flex-wrap:wrap;gap:8px}.chw>span{display:inline-flex;gap:3px;background:var(--soft);border-radius:12px;padding:5px}
+.chw button{min-width:44px;min-height:58px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:27px;gap:2px}.chw button .zy{font-size:10.500px}.chw button.m{background:var(--y);color:var(--yt)}.chw button.off{opacity:.45}
+#pv{display:grid;gap:14px;justify-items:center;background:var(--soft);border-radius:20px;padding:14px}
+#pv canvas{width:min(100%,560px);height:auto;background:#fff;box-shadow:0 2px 12px #0003;border-radius:3px}
+.save{position:sticky;bottom:72px;z-index:3;display:flex;justify-content:center}.save .b{background:var(--red);color:var(--bg);min-height:54px;font-size:18px;padding-inline:28px;box-shadow:0 4px 14px #0004}
+@media(min-width:860px){#sheets{grid-template-columns:400px 1fr;align-items:start}#sheets>.r{grid-row:1/3;grid-column:2}.kinds{grid-template-columns:1fr 1fr}.save{bottom:14px}}
+</style>
+<section id="sheets" class="pane in" role="tabpanel" hidden>
+  <div class="po"><h2>練習卷</h2><div class="kinds" id="pKinds"></div><div class="po" id="pOpt"></div></div>
+  <div class="r po"><div id="pv"></div><div class="save"><button class="b" id="pSave">存成 PDF</button></div></div>
+</section>
+
+<style>
+#log{padding-block:18px 34px;display:grid;gap:26px}
+.kids{display:flex;gap:8px;flex-wrap:wrap}
+.due{background:var(--y);color:var(--yt);border-radius:22px;padding:18px;display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap;justify-content:space-between}.due b{font-size:54px;font-weight:900;line-height:1}.due p{font-weight:700}
+.bars{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;height:130px;align-items:end}.bars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px;color:var(--mut)}.bars i{display:block;flex:none;width:100%;background:var(--red);border-radius:5px 5px 0 0;min-height:3px}.bars b{color:var(--ink);font-size:13px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:6px}.map button{aspect-ratio:1;border-radius:12px;font-size:28px;background:var(--soft);position:relative}.map .m1{background:var(--y2);color:var(--yt)}.map .m2{background:var(--mid);color:#2b1f14}.map .m3{background:var(--ok);color:var(--bg)}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}.key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+@media(min-width:860px){#log{grid-template-columns:1fr 1fr;gap:30px 40px}#log .full{grid-column:1/-1}}
+</style>
+<section id="log" class="pane in" role="tabpanel" hidden></section>
+</main>
+
+<style>
+footer{background:var(--soft);padding-block:20px 96px;font-size:15px}@media(min-width:860px){footer{padding-bottom:28px}}
+footer .in{display:grid;gap:12px}footer p{max-width:64em}footer a{color:inherit}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+</style>
+<footer><div class="in">
+  <details><summary>資料來源與使用說明</summary>
+  <p>家長自行練習用，不是出版社或教育部的官方網站。課文名稱與生字範圍：教育部教育百科「生字詞彙表」，上學期為 115 學年度、下學期為 114 學年度，由 <a href="https://leyleyaiink.github.io/kids-chinese/">國語生字學習站（Ashley）</a> 整理；本站功能也參考了她的網站。請以孩子手上的課本為準。</p>
+  <p style="margin-top:8px">字義：教育部《國語小字典》，未收錄的字用《重編國語辭典修訂本》；成語：教育部《成語典》。三者皆為中華民國教育部著作，採創用 CC 姓名標示─禁止改作 3.0 臺灣授權。筆順：教育部《常用國字標準字體筆順學習網》，經 g0v zh-stroke-data 轉檔，限非營利教學使用。少數未收錄的字以 hanzi-writer-data 補上，字卡上會標示。字型：芫荽 Iansui、昭源環方 Chiron GoRound（SIL OFL）。</p>
+  <p style="margin-top:8px">練習紀錄只存在這台裝置的瀏覽器裡，不會上傳；清除瀏覽器資料或換裝置就看不到了。</p></details>
+</div></footer>
+
+<style>
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(620px,100%);max-width:100%;max-height:88dvh;border-radius:24px;overflow:auto}
+dialog::backdrop{background:#1a1008a6}
+.dg{padding:18px 16px 20px;display:grid;gap:16px}.dh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.x{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
+.ll{display:grid;gap:6px}.ll button{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 14px;border-radius:14px;background:var(--soft);text-align:left;font-weight:700}
+.ll button[aria-pressed=true]{background:var(--y);color:var(--yt)}.ll i{font-style:normal;min-width:3.300em;color:var(--mut)}.ll button[aria-pressed=true] i{color:inherit}.ll span{flex:1}
+.ll u{width:24px;height:24px;border-radius:7px;box-shadow:inset 0 0 0 2px currentColor;display:grid;place-items:center;text-decoration:none;flex:none}
+.ll button[aria-pressed=true] u::after{content:"";width:12px;height:12px;border-radius:3px;background:currentColor}
+input.t{width:100%;min-height:50px;border:2px solid var(--line);border-radius:14px;background:var(--paper);padding:8px 14px;font-size:18px}
+.dfoot{position:sticky;bottom:0;background:var(--bg);padding-block:10px;margin-bottom:-20px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.hit{display:grid}.fr{display:flex;gap:14px;align-items:flex-start;border-top:1px solid var(--line);padding-top:14px}.fr>.k{font-size:56px;line-height:1}
+@media(max-width:640px){dialog{margin:auto 0 0;border-radius:24px 24px 0 0}}
+#toast{position:fixed;left:50%;bottom:90px;translate:-50%;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;font-weight:700;z-index:30;max-width:90vw;text-align:center}
+</style>
+<dialog id="dRange" aria-labelledby="dRt"><div class="dg">
+  <div class="dh"><h2 id="dRt">選課次</h2><button class="x" data-close aria-label="關閉"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="seg" id="rV" role="group" aria-label="版本"></div><div class="seg" id="rG" role="group" aria-label="年級"></div><div class="seg" id="rS" role="group" aria-label="學期"></div>
+  <div class="ll" id="rL"></div>
+  <div class="dfoot"><span class="row"><button class="b o" id="rAll">全選</button><span id="rC" class="mut"></span></span><button class="b" data-close>開始練習</button></div>
+</div></dialog>
+<dialog id="dFind" aria-labelledby="dFt"><div class="dg">
+  <div class="dh"><h2 id="dFt">查字</h2><button class="x" data-close aria-label="關閉"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <input class="t" id="fIn" type="search" placeholder="輸入國字，例如：颱風" autocomplete="off" aria-label="輸入國字"><div id="fOut" style="display:grid;gap:14px"></div>
+</div></dialog>
+<dialog id="dKid" aria-labelledby="dKt"><div class="dg">
+  <div class="dh"><h2 id="dKt">誰在練習？</h2><button class="x" data-close aria-label="關閉"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="ll" id="kL"></div><label class="fl"><b>目前這位的名字</b><input class="t" id="kN" maxlength="8" autocomplete="off"></label>
+  <div class="row"><button class="b" id="kAdd">新增小朋友</button><button class="b o" id="kDel">刪除目前這位</button></div>
+</div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="toc.js"></script>
+<script src="core.js"></script>
+<script src="practice.js"></script>
+<script src="sheets.js"></script>
+</body>
+</html>
